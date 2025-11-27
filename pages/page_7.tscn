@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bfo8wknf2n74n" path="res://sound_button.tscn" id="9_ik3rs"]
 [ext_resource type="AudioStream" uid="uid://caqbj4s4t6djv" path="res://audio/audio_page_7.ogg" id="10_qybni"]
 [ext_resource type="Texture2D" uid="uid://dfpi7gxiscr3y" path="res://assets/buttons/start_video_button.png" id="12_taqmo"]
-[ext_resource type="VideoStream" uid="uid://bu4qt6ib7qbou" path="res://video/YTDown.com_YouTube_Media_eFlSJ_5-gd8_001_1080p.ogv" id="13_ybass"]
+[ext_resource type="VideoStream" uid="uid://b5kajb67cxp1b" path="res://video/Matéria-Jornalística-A-dança-como-manifestação-cultural.ogv" id="13_taqmo"]
 
 [node name="Page7" type="Node2D"]
 script = ExtResource("1_taqmo")
@@ -93,7 +93,7 @@ offset_right = 796.0
 offset_bottom = 571.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("13_ybass")
+stream = ExtResource("13_taqmo")
 expand = true
 
 [connection signal="pressed" from="next_button_page_7" to="next_button_page_7" method="_on_pressed"]
