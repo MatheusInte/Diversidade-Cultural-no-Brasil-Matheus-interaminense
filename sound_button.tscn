@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bfo8wknf2n74n"]
+
+[ext_resource type="Texture2D" uid="uid://d1ynd3dckjyn2" path="res://assets/buttons/off_sound.png" id="1_ogd44"]
+[ext_resource type="Script" uid="uid://bxlmy8qivvtgg" path="res://sound_button.gd" id="2_0utc6"]
+
+[node name="Button" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+icon = ExtResource("1_ogd44")
+flat = true
+script = ExtResource("2_0utc6")

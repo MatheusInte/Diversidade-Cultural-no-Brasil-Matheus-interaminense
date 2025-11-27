@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3 uid="uid://cgq0u553007e6"]
+
+[ext_resource type="Texture2D" uid="uid://c6iin4602sr6p" path="res://assets/backgrounds/background_page_1.png" id="1_mgmko"]
+[ext_resource type="Texture2D" uid="uid://bvhsei7b78u4e" path="res://assets/texts/titles/titles2.png" id="2_bdoyl"]
+[ext_resource type="Texture2D" uid="uid://y1uv80yaxhgu" path="res://assets/buttons/back_button.png" id="3_o2gvc"]
+[ext_resource type="Texture2D" uid="uid://bs8p8kx8mudjv" path="res://assets/buttons/home_button.png" id="4_hbhug"]
+[ext_resource type="Script" uid="uid://cwa5gc6grg23k" path="res://pages/back_button_page_8.gd" id="4_rvdph"]
+[ext_resource type="Script" uid="uid://doruhbmak5b3u" path="res://pages/back_home_button_page.gd" id="5_f2ta6"]
+[ext_resource type="PackedScene" uid="uid://bfo8wknf2n74n" path="res://sound_button.tscn" id="7_3ciar"]
+[ext_resource type="AudioStream" uid="uid://cjxi2kmj1amtq" path="res://audio/audio_page_8.ogg" id="8_7wm1j"]
+
+[node name="Page8" type="Node2D"]
+
+[node name="background" type="TextureRect" parent="."]
+offset_right = 1024.0
+offset_bottom = 768.0
+texture = ExtResource("1_mgmko")
+expand_mode = 1
+
+[node name="title" type="TextureRect" parent="."]
+offset_left = 197.0
+offset_top = 244.0
+offset_right = 817.0
+offset_bottom = 703.0
+texture = ExtResource("2_bdoyl")
+expand_mode = 1
+
+[node name="back_button_page_8" type="Button" parent="."]
+offset_left = 31.0
+offset_top = 687.0
+offset_right = 175.0
+offset_bottom = 741.0
+icon = ExtResource("3_o2gvc")
+flat = true
+script = ExtResource("4_rvdph")
+
+[node name="back_home_button_page" type="Button" parent="."]
+offset_left = 837.0
+offset_top = 696.0
+offset_right = 981.0
+offset_bottom = 750.0
+icon = ExtResource("4_hbhug")
+flat = true
+script = ExtResource("5_f2ta6")
+
+[node name="Button" parent="." instance=ExtResource("7_3ciar")]
+offset_left = 858.0
+offset_top = 21.0
+offset_right = 1002.0
+offset_bottom = 75.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_7wm1j")
+autoplay = true
+
+[connection signal="pressed" from="back_button_page_8" to="back_button_page_8" method="_on_pressed"]
+[connection signal="pressed" from="back_home_button_page" to="back_home_button_page" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

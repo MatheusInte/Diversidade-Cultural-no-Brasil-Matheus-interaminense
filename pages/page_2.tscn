@@ -1,0 +1,100 @@
+[gd_scene load_steps=15 format=3 uid="uid://7q7bmhjmqnuv"]
+
+[ext_resource type="Texture2D" uid="uid://fqw1j8aw3mdv" path="res://assets/backgrounds/background_page_2.png" id="1_5kmox"]
+[ext_resource type="Texture2D" uid="uid://ddjieyqu0assp" path="res://assets/texts/titles/title_page2.png" id="2_rcgdb"]
+[ext_resource type="Texture2D" uid="uid://csjfyju2gb6lg" path="res://assets/buttons/next_button.png" id="3_tfbwy"]
+[ext_resource type="Texture2D" uid="uid://y1uv80yaxhgu" path="res://assets/buttons/back_button.png" id="4_3xapw"]
+[ext_resource type="Script" uid="uid://xrqswhuphdqj" path="res://pages/next_button_page_2.gd" id="4_12vjj"]
+[ext_resource type="Script" uid="uid://blsu745dngxvs" path="res://pages/back_button_page_2.gd" id="6_an2nb"]
+[ext_resource type="Texture2D" uid="uid://gtdmjfs5e0dk" path="res://assets/texts/contents/content1.png" id="7_ml866"]
+[ext_resource type="Texture2D" uid="uid://c5so0tttxodrn" path="res://assets/texts/instructions/instruction1.png" id="8_iwsfg"]
+[ext_resource type="PackedScene" uid="uid://bfo8wknf2n74n" path="res://sound_button.tscn" id="9_aex8r"]
+[ext_resource type="AudioStream" uid="uid://ddcwoblirtyqs" path="res://audio/audio_page_2.ogg" id="10_t8smx"]
+[ext_resource type="Texture2D" uid="uid://ej6l1vf0c0rx" path="res://assets/elements/protagonist4.png" id="11_1a6i8"]
+[ext_resource type="Texture2D" uid="uid://dirajdi04mxa0" path="res://assets/elements/curimbó.png" id="12_liltp"]
+[ext_resource type="Texture2D" uid="uid://bqvdoe4a7db2v" path="res://assets/elements/dancer2.png" id="13_ky6q2"]
+[ext_resource type="Texture2D" uid="uid://dnjkhuc8dxmr1" path="res://assets/elements/dancer1.png" id="14_loelc"]
+
+[node name="Page2" type="Node2D"]
+
+[node name="background" type="TextureRect" parent="."]
+offset_right = 1024.0
+offset_bottom = 768.0
+texture = ExtResource("1_5kmox")
+expand_mode = 1
+
+[node name="title" type="TextureRect" parent="."]
+offset_left = 14.0
+offset_top = 1.0
+offset_right = 290.0
+offset_bottom = 89.0
+texture = ExtResource("2_rcgdb")
+expand_mode = 1
+
+[node name="content" type="TextureRect" parent="."]
+offset_left = 13.0
+offset_top = 85.0
+offset_right = 699.0
+offset_bottom = 289.0
+texture = ExtResource("7_ml866")
+expand_mode = 1
+
+[node name="next_button_page_2" type="Button" parent="."]
+offset_left = 833.0
+offset_top = 685.0
+offset_right = 977.0
+offset_bottom = 739.0
+icon = ExtResource("3_tfbwy")
+flat = true
+script = ExtResource("4_12vjj")
+
+[node name="back_button_page_2" type="Button" parent="."]
+offset_left = 31.0
+offset_top = 687.0
+offset_right = 175.0
+offset_bottom = 741.0
+icon = ExtResource("4_3xapw")
+flat = true
+script = ExtResource("6_an2nb")
+
+[node name="instruction" type="TextureRect" parent="."]
+offset_left = 34.0
+offset_top = 569.0
+offset_right = 475.0
+offset_bottom = 688.0
+texture = ExtResource("8_iwsfg")
+expand_mode = 1
+
+[node name="Button" parent="." instance=ExtResource("9_aex8r")]
+offset_left = 858.0
+offset_top = 21.0
+offset_right = 1002.0
+offset_bottom = 75.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_t8smx")
+autoplay = true
+
+[node name="Protagonist4" type="Sprite2D" parent="."]
+position = Vector2(591, 397.99997)
+scale = Vector2(0.5714286, 0.5756579)
+texture = ExtResource("11_1a6i8")
+
+[node name="Curimbó" type="Sprite2D" parent="."]
+position = Vector2(542, 459.99997)
+scale = Vector2(0.7881356, 0.6775701)
+texture = ExtResource("12_liltp")
+
+[node name="Dancer2" type="Sprite2D" parent="."]
+position = Vector2(351, 429)
+scale = Vector2(0.5726496, 0.48510638)
+texture = ExtResource("13_ky6q2")
+
+[node name="Dancer1" type="Sprite2D" parent="."]
+position = Vector2(751.00006, 407)
+scale = Vector2(0.48044693, 0.464)
+texture = ExtResource("14_loelc")
+
+[connection signal="pressed" from="next_button_page_2" to="next_button_page_2" method="_on_pressed"]
+[connection signal="pressed" from="back_button_page_2" to="back_button_page_2" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

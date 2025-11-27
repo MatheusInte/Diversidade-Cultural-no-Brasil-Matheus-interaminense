@@ -1,0 +1,102 @@
+[gd_scene load_steps=14 format=3 uid="uid://dlakt8t1eis4x"]
+
+[ext_resource type="Texture2D" uid="uid://x3qyr2svu5hs" path="res://assets/backgrounds/background_page_7.png" id="1_25lmr"]
+[ext_resource type="Script" uid="uid://ckuyihruh7536" path="res://pages/page_7.gd" id="1_taqmo"]
+[ext_resource type="Texture2D" uid="uid://ryqudn5mm78s" path="res://assets/texts/titles/title_page7.png" id="2_5mjlb"]
+[ext_resource type="Texture2D" uid="uid://csjfyju2gb6lg" path="res://assets/buttons/next_button.png" id="3_8ahlt"]
+[ext_resource type="Script" uid="uid://sidy87m862p2" path="res://pages/next_button_page_7.gd" id="4_bc2lu"]
+[ext_resource type="Texture2D" uid="uid://y1uv80yaxhgu" path="res://assets/buttons/back_button.png" id="4_o0esd"]
+[ext_resource type="Script" uid="uid://b05u3x7mtpunm" path="res://pages/back_button_page_7.gd" id="6_1mcmg"]
+[ext_resource type="Texture2D" uid="uid://7f8ytscqi73h" path="res://assets/texts/contents/content6.png" id="7_mvpbi"]
+[ext_resource type="Texture2D" uid="uid://bx51afl8uafg1" path="res://assets/texts/instructions/instruction6.png" id="8_5lnk1"]
+[ext_resource type="PackedScene" uid="uid://bfo8wknf2n74n" path="res://sound_button.tscn" id="9_ik3rs"]
+[ext_resource type="AudioStream" uid="uid://caqbj4s4t6djv" path="res://audio/audio_page_7.ogg" id="10_qybni"]
+[ext_resource type="Texture2D" uid="uid://dfpi7gxiscr3y" path="res://assets/buttons/start_video_button.png" id="12_taqmo"]
+[ext_resource type="VideoStream" uid="uid://bu4qt6ib7qbou" path="res://video/YTDown.com_YouTube_Media_eFlSJ_5-gd8_001_1080p.ogv" id="13_ybass"]
+
+[node name="Page7" type="Node2D"]
+script = ExtResource("1_taqmo")
+
+[node name="background" type="TextureRect" parent="."]
+offset_right = 1024.0
+offset_bottom = 768.0
+texture = ExtResource("1_25lmr")
+expand_mode = 1
+
+[node name="title" type="TextureRect" parent="."]
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 636.0
+offset_bottom = 103.0
+texture = ExtResource("2_5mjlb")
+expand_mode = 1
+
+[node name="content" type="TextureRect" parent="."]
+offset_left = 18.0
+offset_top = 109.0
+offset_right = 702.0
+offset_bottom = 243.0
+texture = ExtResource("7_mvpbi")
+expand_mode = 1
+
+[node name="next_button_page_7" type="Button" parent="."]
+offset_left = 833.0
+offset_top = 685.0
+offset_right = 977.0
+offset_bottom = 739.0
+icon = ExtResource("3_8ahlt")
+flat = true
+script = ExtResource("4_bc2lu")
+
+[node name="back_button_page_7" type="Button" parent="."]
+offset_left = 31.0
+offset_top = 687.0
+offset_right = 175.0
+offset_bottom = 741.0
+icon = ExtResource("4_o0esd")
+flat = true
+script = ExtResource("6_1mcmg")
+
+[node name="instruction" type="TextureRect" parent="."]
+offset_left = 30.0
+offset_top = 575.0
+offset_right = 471.0
+offset_bottom = 694.0
+texture = ExtResource("8_5lnk1")
+expand_mode = 1
+
+[node name="Button" parent="." instance=ExtResource("9_ik3rs")]
+offset_left = 858.0
+offset_top = 21.0
+offset_right = 1002.0
+offset_bottom = 75.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_qybni")
+autoplay = true
+
+[node name="video_button" type="Button" parent="."]
+offset_left = 43.0
+offset_top = 384.0
+offset_right = 179.0
+offset_bottom = 520.0
+icon = ExtResource("12_taqmo")
+flat = true
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 267.0
+offset_top = 273.0
+offset_right = 796.0
+offset_bottom = 571.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("13_ybass")
+expand = true
+
+[connection signal="pressed" from="next_button_page_7" to="next_button_page_7" method="_on_pressed"]
+[connection signal="pressed" from="back_button_page_7" to="back_button_page_7" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="video_button" to="." method="_on_video_button_pressed"]

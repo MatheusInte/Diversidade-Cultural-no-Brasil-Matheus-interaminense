@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3 uid="uid://cfjfse01spoxp"]
+
+[ext_resource type="Texture2D" uid="uid://lldtqvjnor6d" path="res://assets/backgrounds/background_page_6.png" id="1_1041m"]
+[ext_resource type="Texture2D" uid="uid://vg1qhdonbf75" path="res://assets/texts/titles/title_page6.png" id="2_nsum1"]
+[ext_resource type="Texture2D" uid="uid://csjfyju2gb6lg" path="res://assets/buttons/next_button.png" id="3_17xl7"]
+[ext_resource type="Texture2D" uid="uid://y1uv80yaxhgu" path="res://assets/buttons/back_button.png" id="4_6tb6a"]
+[ext_resource type="Script" uid="uid://jkb7jvls3ecb" path="res://pages/next_button_page_6.gd" id="4_tmveu"]
+[ext_resource type="Script" uid="uid://b0noeo2djjipt" path="res://pages/back_button_page_6.gd" id="6_yk5rg"]
+[ext_resource type="Texture2D" uid="uid://sowwhy3yvxi5" path="res://assets/texts/contents/content5.png" id="7_4m3th"]
+[ext_resource type="Texture2D" uid="uid://dt8vsr31cbcsa" path="res://assets/texts/instructions/instruction5.png" id="8_2k2ou"]
+[ext_resource type="PackedScene" uid="uid://bfo8wknf2n74n" path="res://sound_button.tscn" id="9_7niee"]
+[ext_resource type="AudioStream" uid="uid://df7gcebxppm0y" path="res://audio/audio_page_6.ogg" id="10_1q0ss"]
+[ext_resource type="Texture2D" uid="uid://ej6l1vf0c0rx" path="res://assets/elements/protagonist4.png" id="11_vb1tj"]
+[ext_resource type="Texture2D" uid="uid://c2hj4beqatmyr" path="res://assets/elements/barried.png" id="11_vem3h"]
+[ext_resource type="Script" uid="uid://bwibs0owwok1e" path="res://pages/animated_button_page_6.gd" id="12_vem3h"]
+
+[node name="Page6" type="Node2D"]
+
+[node name="background" type="TextureRect" parent="."]
+offset_right = 1024.0
+offset_bottom = 768.0
+texture = ExtResource("1_1041m")
+expand_mode = 1
+
+[node name="title" type="TextureRect" parent="."]
+offset_left = 16.0
+offset_top = 15.0
+offset_right = 636.0
+offset_bottom = 103.0
+texture = ExtResource("2_nsum1")
+expand_mode = 1
+
+[node name="content" type="TextureRect" parent="."]
+offset_left = 18.0
+offset_top = 101.0
+offset_right = 702.0
+offset_bottom = 243.0
+texture = ExtResource("7_4m3th")
+expand_mode = 1
+
+[node name="next_button_page_6" type="Button" parent="."]
+offset_left = 833.0
+offset_top = 685.0
+offset_right = 977.0
+offset_bottom = 739.0
+icon = ExtResource("3_17xl7")
+flat = true
+script = ExtResource("4_tmveu")
+
+[node name="back_button_page_6" type="Button" parent="."]
+offset_left = 31.0
+offset_top = 687.0
+offset_right = 175.0
+offset_bottom = 741.0
+icon = ExtResource("4_6tb6a")
+flat = true
+script = ExtResource("6_yk5rg")
+
+[node name="instruction" type="TextureRect" parent="."]
+offset_left = 30.0
+offset_top = 575.0
+offset_right = 403.0
+offset_bottom = 694.0
+texture = ExtResource("8_2k2ou")
+expand_mode = 1
+
+[node name="Button" parent="." instance=ExtResource("9_7niee")]
+offset_left = 858.0
+offset_top = 21.0
+offset_right = 1002.0
+offset_bottom = 75.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_1q0ss")
+autoplay = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 254.0
+offset_top = 358.0
+offset_right = 829.0
+offset_bottom = 744.0
+texture = ExtResource("11_vem3h")
+expand_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="."]
+offset_left = 428.0
+offset_top = 192.0
+offset_right = 666.0
+offset_bottom = 496.0
+texture_normal = ExtResource("11_vb1tj")
+stretch_mode = 0
+script = ExtResource("12_vem3h")
+
+[connection signal="pressed" from="next_button_page_6" to="next_button_page_6" method="_on_pressed"]
+[connection signal="pressed" from="back_button_page_6" to="back_button_page_6" method="_on_pressed"]
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="TextureButton" to="TextureButton" method="_on_pressed"]
