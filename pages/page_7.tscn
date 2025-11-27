@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://bfo8wknf2n74n" path="res://sound_button.tscn" id="9_ik3rs"]
 [ext_resource type="AudioStream" uid="uid://caqbj4s4t6djv" path="res://audio/audio_page_7.ogg" id="10_qybni"]
 [ext_resource type="Texture2D" uid="uid://dfpi7gxiscr3y" path="res://assets/buttons/start_video_button.png" id="12_taqmo"]
-[ext_resource type="VideoStream" uid="uid://b5kajb67cxp1b" path="res://video/Matéria-Jornalística-A-dança-como-manifestação-cultural.ogv" id="13_taqmo"]
+[ext_resource type="VideoStream" uid="uid://1b8e8rccnvn0" path="res://video/materia-jornalistica-a-danca-como-manifestacao-cultural_U7wGrGTX.ogv" id="13_taqmo"]
 
 [node name="Page7" type="Node2D"]
 script = ExtResource("1_taqmo")
